@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TIS v4 — слоновая кость, бордо, графит. Редакционная типографика: Cormorant Garamond + Inter */
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { @apply bg-paper text-ink font-sans; overflow-x: clip; font-feature-settings: "cv05", "cv08", "ss03"; font-size: 15.5px; }
+::selection { background: #681E32; color: #F8F6F0; }
+
+/* Заголовки — антиква с высоким контрастом */
+h1, h2, .h-page, .h-card, .font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500 !important;
+  letter-spacing: -0.012em !important;
+  font-feature-settings: "liga", "dlig", "onum";
+}
+h1 .font-serif, h2 .font-serif, p .font-serif.italic { font-style: italic; color: #681E32; font-weight: 400; }
+.card-dark h1 .font-serif, .card-dark h2 .font-serif, .bg-mesh .font-serif, .bg-ink .font-serif, .on-dark .font-serif { color: #E9D9C9; }
+
+@layer components {
+  .card { @apply rounded-[6px] border border-line bg-white p-6; }
+  .card-dark { @apply relative overflow-hidden rounded-[6px] bg-cobalt p-7 text-paper; box-shadow: inset 0 0 0 1px rgba(248,246,240,.14), inset 0 0 0 7px #681E32, inset 0 0 0 8px rgba(248,246,240,.10); }
+  .bg-mesh { background-color: #681E32; }
+  .bg-mesh-warm { background-color: #8C4658; }
+  .bg-mesh-cool { background-color: #3F5446; }
+  .text-grad { color: #681E32; }
+  .tile { @apply grid flex-none place-items-center rounded-[4px]; }
+
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-[3px] px-5 py-2.5 text-[14.5px] font-medium tracking-[.01em] transition duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-cobalt text-paper hover:bg-cobalt-deep; }
+  .btn-cobalt { @apply btn bg-cobalt text-paper hover:bg-cobalt-deep; }
+  .btn-dark { @apply btn bg-ink text-paper hover:bg-ink-3; }
+  .btn-sun { @apply btn bg-paper text-cobalt hover:bg-white; }
+  .btn-lime { @apply btn bg-lime text-ink hover:brightness-95; }
+  .btn-ghost { @apply btn bg-cobalt-soft text-cobalt hover:bg-cobalt/10; }
+  .btn-outline { @apply btn border border-ink/15 bg-transparent text-ink hover:border-cobalt hover:text-cobalt; }
+  .btn-danger { @apply btn bg-coral-soft text-coral hover:bg-coral hover:text-white; }
+  .link-u { @apply relative inline-flex items-center gap-1.5 font-medium text-cobalt; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1); }
+  .link-u:hover { background-size: 100% 1px; }
+
+  .opt { @apply min-h-[44px] rounded-[3px] border border-line bg-white px-4 py-2 font-medium transition hover:border-cobalt/50 disabled:cursor-default disabled:hover:border-line; }
+  .opt-ok { @apply border-mint bg-mint-soft text-mint disabled:hover:border-mint; }
+  .opt-bad { @apply border-coral bg-coral-soft text-coral; }
+  .chip { @apply inline-flex min-h-[44px] items-center rounded-[3px] border border-line bg-white px-4 py-2 font-medium transition hover:border-cobalt/50 disabled:cursor-default; }
+  .chip-ok { @apply border-mint bg-mint-soft text-mint; }
+  .chip-sel { @apply border-cobalt bg-cobalt-soft text-cobalt; }
+  .input { @apply min-h-[46px] w-full rounded-[3px] border border-line bg-white px-4 text-base outline-none transition placeholder:text-mute/60 focus:border-cobalt focus:ring-4 focus:ring-cobalt/10; }
+  .label { @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[.14em] text-ink/60; }
+  .pill { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] bg-cobalt-soft px-2 py-1 text-[10.5px] font-semibold uppercase tracking-[.12em] text-cobalt; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[.2em] text-mute; }
+  .h-page { @apply text-[40px] leading-[1.02] sm:text-[52px]; }
+  .h-card { @apply text-[23px] leading-tight; }
+  .rule { @apply h-px w-full bg-line; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .hairline { background: rgba(37,37,37,.1); height: 1px; }
+  .numeral { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em; }
+
+  /* редакционная фотография: мягкое проявление и медленный наезд при наведении */
+  .photo { @apply relative overflow-hidden bg-stone; }
+  .photo img { @apply h-full w-full object-cover; transition: transform 1.6s cubic-bezier(.2,.7,.2,1), filter .8s; filter: saturate(.88) contrast(1.02); }
+  .photo:hover img { transform: scale(1.035); }
+}
+
+:focus-visible { outline: 2px solid #681E32; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { aside, header, nav, .no-print { display: none !important; } body { background: #fff; } main { padding: 0 !important; } }
